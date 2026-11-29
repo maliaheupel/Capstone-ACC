@@ -32,7 +32,6 @@ def query(sql, params=()):
 
 @app.get("/teams")
 def list_teams():
-  #TODO: final AQL once acc.db includes all required fields
   rows = query(
       """
       WITH latest_ratings AS (
@@ -75,7 +74,7 @@ def list_teams():
     if losses == 0 and row["avg_opponent_barthag"] < 0.50:
       row["label"] = "Unbeaten, weak schedule"
     elif losses == 0:
-      row["label"] = "Unbeated, solid schedule"
+      row["label"] = "Unbeaten, solid schedule"
     else:
       row["label"] = "Other"
 
@@ -135,7 +134,7 @@ def one_team(team:str):
 
   return {
       "summary": summary[0],
-      "last_fave_games" : last_five
+      "last_five_games" : last_five
   }
 
 @app.get("/games")
@@ -148,7 +147,7 @@ def games_by_date(date: str):
         home_team,
         away_team,
         home_score,
-        away_score,
+        away_score
       FROM games
       WHERE game_date_et = ?
       ORDER BY game_id
@@ -178,7 +177,7 @@ def matchup(a: str, b: str):
       SELECT
         r.torvik_team AS team,
         ROUND(r.barthag, 3) AS barthag,
-        ROUND(r.adjoe, 2) AS adjoe.
+        ROUND(r.adjoe, 2) AS adjoe,
         ROUND(r.adjde, 2) AS adjde,
         ROUND(r.adjoe - r.adjde, 2) AS efficiency_margin
       FROM latest_ratings r
