@@ -1,1 +1,140 @@
-# Capstone-ACC
+# ACC Reality Check
+**Project Overview**
+
+This project analyzes ACC men's basketball teams to determine which teams are performing as well as their records suggest and which teams may have benefited from easier early-season schedules.
+
+We combine Bart Torvik team ratings with ESPN game results and box scores, store the processed data in a SQLite database, answer six analytical questions using SQL, and publish results through a FastAPI application.
+
+**Team Members**
+
+Jennifer Lutchen
+
+Malia Heupel
+
+Claire Zhang
+
+**Data Sources**
+
+Bart Torvik Team Ratings
+
+Source: https://barttorvik.com/2027_team_results.csv
+
+**Saved Torvik snapshots:**
+
+November 23, 2026
+
+November 29, 2026
+
+The Torvik ratings file contains team records, Barthag ratings, adjusted offensive efficiency, adjusted defensive efficiency, and other team-level statistics. Multiple dated snapshots are saved so that ratings from before a game can be used when evaluating prediction accuracy.
+
+**ESPN Public JSON API**
+
+Scoreboard endpoint:
+
+https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard
+
+Game summary endpoint:
+
+https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary
+
+Latest pull: November 29, 2026
+
+Current game-date coverage: November 1 through November 29, 2026.
+
+The ESPN scoreboard data provides game IDs, dates, teams, scores, and game status. The game summary endpoint provides team and player box-score statistics.
+
+**Running the Notebook**
+
+Open the final capstone .ipynb notebook in Google Colab or another Jupyter environment.
+
+Make sure the saved Torvik snapshot CSV files are available to the notebook.
+
+Run the notebook from the beginning using Runtime → Run all.
+
+The pipeline downloads or reads cached ESPN scoreboard and game-summary data.
+
+The pipeline cleans and combines the ESPN and Torvik data and loads it into acc.db.
+
+The notebook then runs the SQL queries for Questions 1–6 and creates the required charts.
+
+The database load uses primary keys and INSERT OR REPLACE so the pipeline can be rerun without creating duplicate rows.
+
+**SQLite Database**
+
+The project database is:
+
+acc.db
+
+It contains the following six main tables:
+
+teams: Contains team-level information used throughout the project.
+
+team_crosswalk: Matches ESPN team names and IDs with the corresponding Bart Torvik team names.
+
+ratings: Contains Bart Torvik ratings for each team on each saved snapshot date. Multiple snapshot dates are retained so historical ratings can be used.
+
+games: Contains one row per finished game, including the game date, home and away teams, and scores.
+
+team_games: Contains one row per team per game. Each finished game therefore has two rows. Statistics include points scored, points allowed, margin, box-score totals, and estimated possessions.
+
+player_games: Contains one row per player per game with statistics including minutes, points, rebounds, assists, steals, blocks, and turnovers.
+
+**Live API**
+
+The FastAPI application is deployed at:
+
+https://jlutch.pythonanywhere.com
+
+Interactive FastAPI documentation:
+
+https://jlutch.pythonanywhere.com/docs
+
+**Available Routes**
+
+**GET /teams**
+
+Returns all 18 ACC teams with their record, efficiency margin, average opponent Barthag, and a short descriptive label.
+
+**GET /teams/{team}**
+
+Returns a summary for one team along with its five most recent games.
+
+**GET /games?date=YYYY-MM-DD**
+
+Returns games in the database played on the specified Eastern date.
+
+**GET /matchup?a=TEAM_A&b=TEAM_B**
+
+Compares the current ratings of two ACC teams, identifies the favorite by Barthag, and reports the difference in efficiency margin.
+
+**GET /leaders?stat=STAT**
+
+Ranks ACC players by the requested statistic. Supported statistics include points, rebounds, assists, steals, and blocks.
+
+**Analysis**
+
+The final notebook answers all six required questions using SQL queries against acc.db:
+
+Record versus rating
+
+Strength of opponents
+
+Close games and recent form
+
+Pace and points per possession
+
+Who carries each team
+
+Whether Barthag predicts the winner
+
+The notebook also contains the four required visualizations.
+
+**Reflection**
+
+The five team reflection responses are included in Section 11 of the final capstone notebook.
+
+**Presentation**
+
+Presentation video: [ADD PRESENTATION VIDEO LINK]
+
+Presentation slides: [ADD SLIDES OR SLIDES LINK]
