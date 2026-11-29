@@ -7,17 +7,6 @@ Original file is located at
     https://colab.research.google.com/drive/1ln41ip0XHntfz4wlinNXPw7Tl-uKsNuG
 """
 
-import sqlite3
-import pandas as pd
-import os
-
-DB_PATH = "/content/acc.db"
-
-if os.path.exists(DB_PATH):
-  print("acc.db found")
-else:
-  print("acc.db is not here yet")
-
 from pathlib import Path
 import sqlite3
 from fastapi import FastAPI, HTTPException
