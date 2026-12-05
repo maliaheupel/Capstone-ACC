@@ -22,8 +22,12 @@ Source: https://barttorvik.com/2027_team_results.csv
 **Saved Torvik snapshots:**
 
 November 23, 2026
-
+November 24, 2026
+November 25, 2026
+November 27, 2026
 November 29, 2026
+November 30, 2026
+December 1, 2026
 
 The Torvik ratings file contains team records, Barthag ratings, adjusted offensive efficiency, adjusted defensive efficiency, and other team-level statistics. Multiple dated snapshots are saved so that ratings from before a game can be used when evaluating prediction accuracy.
 
