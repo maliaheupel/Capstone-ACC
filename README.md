@@ -41,9 +41,9 @@ Game summary endpoint:
 
 https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary
 
-Latest pull: November 29, 2026
+Latest pull: December 1, 2026
 
-Current game-date coverage: November 1 through November 29, 2026.
+Current game-date coverage: November 1 through December 1, 2026.
 
 The ESPN scoreboard data provides game IDs, dates, teams, scores, and game status. The game summary endpoint provides team and player box-score statistics.
 
