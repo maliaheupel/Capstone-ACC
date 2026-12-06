@@ -135,7 +135,21 @@ The notebook also contains the four required visualizations.
 
 **Reflection**
 
-The five team reflection responses are included in Section 11 of the final capstone notebook.
+The Crosswalk:
+Many of the ESPN team names and Torvik team names did not match as each used different team names for the same team. We used the crosswalk to standardize all of the team names. For example, ESPN had NC State whereas Torvik had N.C. State, so the crosswalk normalized all of those names to N.C. State. After the crosswalk all 18 ACC teams were matched correctly. This is very important because an unmatched ACC team would not be able to connect its ESPN games to its Torvik ratings which could mess up several analyses performed throughout the code. This could result in missing ratings, incorrect opponent-strength calculations, missing or incomplete rows, and potentially wrong rankings/conclusions during the analysis, so matching each team was integral to the functioning of the project. 
+
+A Pipeline Decision:
+
+
+Trust:
+
+
+Your numbers and Torvik's:
+
+
+Teamwork:
+
+
 
 **Presentation**
 
