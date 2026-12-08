@@ -141,16 +141,16 @@ Many of the ESPN team names and Torvik team names did not match as each used dif
 
 *A Pipeline Decision*:
 
+One decision we made was to standardize all the game times from UTC to EST before extracting the calendar date. Converting the timezones first prevented late-night games, especially on the West Coast, from rolling past midnight and being recorded on the following day. Alternatively, we could have left the game times in UTC without adjusting for the 5 hour difference. Since UTC is 5 hours ahead of EST, late night games would have been recorded on the following calendar date. This could have caused duplicate entries or misaligned joins when matching games against weekly rating snapshots.
 
 *Trust*:
 
 
 *Your numbers and Torvik's*:
 
+One place where our calculations and Torvik's told different stories was comparing team winning percentages from our games table against Torvik's adjusted efficiency margin (adjoe - adjde) in Question 1. Teams like Pittsburgh (1.000 win percentage, 15.86 efficiency margin), Boston College (0.875, 8.78), and Georgia Tech (0.750, 0.49) looked much stronger by raw winning percentage than by Torvik's efficiency margin, whereas Duke posted one of the top efficiency margins (27.50) despite two losses. We believed Torvik's efficiency ratings over raw winning percentage as a measure of true team strength because efficiency accounts for opponent quality and margin of victory rather than treating every win or loss equally.
 
 *Teamwork*:
-
-
 
 **Presentation**
 
