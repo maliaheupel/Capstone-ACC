@@ -156,4 +156,4 @@ Many of the ESPN team names and Torvik team names did not match as each used dif
 
 Presentation video: [ADD PRESENTATION VIDEO LINK]
 
-Presentation slides: [ADD SLIDES OR SLIDES LINK]
+Presentation slides: https://docs.google.com/presentation/d/1y75WzWKweel3zPHCpug7hlQekfue5pDCbjBWT_iqoPw/edit?usp=sharing
