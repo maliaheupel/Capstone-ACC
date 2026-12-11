@@ -156,6 +156,6 @@ We divided up the work by divvying up the required questions and pipeline setup 
 
 **Presentation**
 
-Presentation video: [ADD PRESENTATION VIDEO LINK]
+Presentation video: https://drive.google.com/file/d/1ZOaZdKuO54bjrPeQkYU91EoH_9lGtcTL/view?usp=sharing
 
 Presentation slides: https://docs.google.com/presentation/d/1y75WzWKweel3zPHCpug7hlQekfue5pDCbjBWT_iqoPw/edit?usp=sharing
